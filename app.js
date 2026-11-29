@@ -76,3 +76,22 @@ const renderCards = (list) => {
 function saveLiked() {
     localStorage.setItem("liked", JSON.stringify(liked));
 }
+
+function getView() {
+    const keyword = document.querySelector("#q").value;
+    const type = document.querySelector('input[name="type"]:checked').value; // 전체 or 내영화 or 박스오피스
+    const sortKey = document.querySelector("#sort").value;
+
+    let result = search(movies, keyword); // movies의 타이틀 중 키워드가 포함된 타이틀만 반환한 것이 result(리스트 내부 객체 리터럴 형태)
+
+    if (type !== "all") { // 타입이 전체가 아니면
+        result = result.filter((m) => m.type === type); // 해당 타입의 영화만 result에
+    }
+
+    const desc = sortKey !== "title";
+    result = sortBy(result, sortKey, desc);
+
+    return result;
+}
+
+function refresh() { renderCards(getView()); }
