@@ -21,7 +21,7 @@ const movies = [
     },
     {
         title: "초속 5센티미터", year: 2025, date: "2025-10-10",
-        rating: 7.9, audiences: 7129, poster: "https://image.tmdb.org/t/p/w342/yuHnj0FAxZGT2gAQDNMI16luf8Q.jpg", type: "boxoffice", rank: 3, overview: 
+        rating: 7.9, audiences: 7129, poster: "https://image.tmdb.org/t/p/w342/yuHnj0FAxZGT2gAQDNMI16luf8Q.jpg", type: "boxoffice", rank: 3, overview: "1991년 봄, 초등학교에서 처음 만나 가까워진 타카키와 아카리는 이사를 가면서 멀어진 뒤에도 꾸준히 연락하며 마음을 나눈다."
     },
     {
         title: "Cinderella", year: 2015, date: "2015-03-06",
@@ -29,7 +29,7 @@ const movies = [
     },
     {
         title: "28년 후: 뼈의 사원", year: 2026, date: "2026-01-14",
-        rating: 7.1, audiences: 29175, poster: "https://image.tmdb.org/t/p/w342/ubgOSHAEhv1ds8BNHodhCcI13oH.jpg", type: "boxoffice", rank: 4, overview: 
+        rating: 7.1, audiences: 29175, poster: "https://image.tmdb.org/t/p/w342/ubgOSHAEhv1ds8BNHodhCcI13oH.jpg", type: "boxoffice", rank: 4, overview: "분노 바이러스가 퍼진 지 28년, 격리된 섬 홀리아일랜드를 떠나 본토에 남기로 한 소년 스파이크는 금발 가발과 트레이닝복 차림의 기이한 무리를 이끄는 지미 경의 손에 붙잡혀 그들의 일원이 된다."
     },
     {
         title: "Titanic", year: 1997, date: "1997-12-18",
@@ -37,6 +37,6 @@ const movies = [
     },
     {
         title: "신의 악단", year: 2025, date: "2025-12-31",
-        rating: 6.8, audiences: 1405190, poster: "https://image.tmdb.org/t/p/w342/oZr1zCBbxMf1Z2XerqOw4oPvvWE.jpg", type: "boxoffice", rank: 5, overview: 
+        rating: 6.8, audiences: 1405190, poster: "https://image.tmdb.org/t/p/w342/oZr1zCBbxMf1Z2XerqOw4oPvvWE.jpg", type: "boxoffice", rank: 5, overview: "대북제재로 돈줄이 막힌 북한. 국제사회의 2억 달러 지원을 얻기 위한 마지막 방법은 단 하나! 보위부는 당의 명령을 받고, 북한 최초의 가짜 찬양단을 만드는 임무를 맡는다."
     }
 ]; 
