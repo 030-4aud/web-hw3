@@ -13,7 +13,7 @@ const movies = [
     },
     {
         title: "휴민트", year: 2026, date: "2026-02-11",
-        rating: 7.4, audiences: 1874426, poster: "https://image.tmdb.org/t/p/w342/f7sCSLEPRfV2fWQ0RYOtHhnHXuG.jpg", type: "boxoffice", rank: 2, overview: 
+        rating: 7.4, audiences: 1874426, poster: "https://image.tmdb.org/t/p/w342/f7sCSLEPRfV2fWQ0RYOtHhnHXuG.jpg", type: "boxoffice", rank: 2, overview: "희생된 정보원이 남긴 단서를 좇아 블라디보스토크에 도착한 국정원 조 과장은 북한 식당 종업원 채선화에게 접근해 협조를 구한다."
     },
     {
         title: "Avengers: Infinity War", year: 2018, date: "2018-04-25",
