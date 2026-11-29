@@ -26,6 +26,22 @@ const posterUrl = (path, size) => {
     return "https://image.tmdb.org/t/p/" + size + path;
 }
 
+function openDetail(title){
+    const finded = movies.find(m => m.title === title);
+    if (!finded) {
+        return;
+    }
+    
+    document.getElementById("detailBody").innerHTML = `
+      <img src="${posterUrl(finded.poster, "w500")}" alt="${finded.title} 포스터">
+      <h2>${finded.title}</h2>
+      <p>개봉일 ${finded.date}, 평점 ${finded.rating}</p>
+      <p>${finded.overview}</p>
+    `;
+
+    dialog.showModal();
+}
+
 const renderCards = (list) => {
     const board = document.querySelector(".board");
     board.innerHTML = "";
