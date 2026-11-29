@@ -26,30 +26,52 @@ const posterUrl = (path, size) => {
     return "https://image.tmdb.org/t/p/" + size + path;
 }
 
-function renderCards(list) {
-    const board = document.querySelector("#board");
+const renderCards = (list) => {
+    const board = document.querySelector(".board");
     board.innerHTML = "";
     for (const m of list) {
         const card = document.createElement("article");
         card.className = "card";
+        card.setAttribute("data-type", m.type);
+        card.setAttribute("data-title", m.title);
         if (m.rating >= 8) {
             card.classList.add("hot");
         }
-        card.innerHTML = `
-                <img class="poster" src="${posterUrl(m.poster, "w342")}" alt="${m.title} 포스터">
-                <span class="badge">${m.rating.toFixed(1)}</span>
-                <div class="info">
-                <h2>${m.title}</h2>
-                <p class="year">${m.year}</p>
-                <button class="like" type="button">♥</button>
-                </div>`;
+        let posterimg;
+        if (m.poster === null) {
+            card.classList.add("no-poster");
+            posterimg = `<div class="poster-fallback">${m.title[0]}</div>`;
+        }else{
+            posterimg = `<img class="poster" src="${posterUrl(m.poster, "w342")}" alt="${m.title} 포스터">`;
+        }
+
+        card.innerHTML = ` 
+      ${posterimg}
+      ${m.type === "boxoffice" ? `<span class="rank">${m.rank}</span>` : ""}
+      <span class="badge">${m.rating}</span> 
+      <div class="info"> 
+        <h3>${m.title}</h3> 
+        <p class="year">${m.year}</p>
+        <button class="like" type="button">♥</button>
+      </div>`;
         board.appendChild(card);
-        card.dataset.id = m.id;
-        card.onclick = function () { alert(m.overview); };
+        if(liked.includes(m.title)){
+            card.querySelector(".like").className = "like liked";
+        }else{
+            card.querySelector(".like").className = "like";
+        }
     }
-    if (list.length === 0) { board.classList.add("is-empty"); } else { board.classList.remove("is-empty"); }
-    updateLikeCount();
-}
+
+    document.querySelector("#count").textContent = "총 " + list.length + "편";
+    document.getElementById("likeCount").textContent = liked.length;
+
+    if (list.length === 0) {
+        board.classList.add("is-empty");
+    }else{
+        board.classList.remove("is-empty");
+    }
+    
+};
 
 function saveLiked() {
     localStorage.setItem("liked", JSON.stringify(liked));
