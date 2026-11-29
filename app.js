@@ -14,9 +14,9 @@ const sortBy = (list, key, desc) => {
 const search = (list, keyword) => {
     let list_dic = [];
     keyword = keyword.trim().toLowerCase()
-    for(const m of list){
-        if(m.title.toLowerCase().includes(keyword)){
-            list_dic.push({...m})
+    for (const m of list) {
+        if (m.title.toLowerCase().includes(keyword)) {
+            list_dic.push({ ...m })
         }
     }
     return list_dic;
@@ -41,7 +41,7 @@ const renderCards = (list) => {
         if (m.poster === null) {
             card.classList.add("no-poster");
             posterimg = `<div class="poster-fallback">${m.title[0]}</div>`;
-        }else{
+        } else {
             posterimg = `<img class="poster" src="${posterUrl(m.poster, "w342")}" alt="${m.title} 포스터">`;
         }
 
@@ -55,9 +55,9 @@ const renderCards = (list) => {
         <button class="like" type="button">♥</button>
       </div>`;
         board.appendChild(card);
-        if(liked.includes(m.title)){
+        if (liked.includes(m.title)) {
             card.querySelector(".like").className = "like liked";
-        }else{
+        } else {
             card.querySelector(".like").className = "like";
         }
     }
@@ -67,10 +67,10 @@ const renderCards = (list) => {
 
     if (list.length === 0) {
         board.classList.add("is-empty");
-    }else{
+    } else {
         board.classList.remove("is-empty");
     }
-    
+
 };
 
 function saveLiked() {
@@ -95,3 +95,33 @@ function getView() {
 }
 
 function refresh() { renderCards(getView()); }
+
+document.querySelector(".board").addEventListener("click", (e) => {
+    const card = e.target.closest(".card");
+    if (!card) {
+        return;
+    }
+
+    const title = card.getAttribute("data-title")
+
+    if (e.target.closest(".like")) {
+        const i = liked.indexOf(title);
+        if (i === -1) {
+            liked.push(title);
+        } else {
+            liked.splice(i, 1);
+        }
+        saveLiked();
+        refresh();
+        return;
+    }
+    openDetail(title)
+})
+document.querySelector("#q").addEventListener("input", refresh);
+document.querySelector("#sort").addEventListener("change", refresh);
+document.querySelector("#typeFilter").addEventListener("change", refresh);
+document.getElementById("closeDetail").addEventListener("click", () => {
+    dialog.close();
+});
+
+refresh();
